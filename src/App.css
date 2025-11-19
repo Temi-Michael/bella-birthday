@@ -1,38 +1,175 @@
+
+body {
+  /* background-color: #f0f8ff; /* AliceBlue */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background-image: url('./img/background.png');
+  background-size: cover; /* Cover the entire background by default */
+  background-repeat: no-repeat; /* Do not repeat the image */
+  background-attachment: fixed;
+  background-position: center center; /* Center the image */
+}
+
 .App {
   text-align: center;
+  background-color: #ffffff;
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 90%;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.note-jar-container {
+  margin-bottom: 30px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.note-jar-container h1 {
+  color: #333;
+  margin-bottom: 10px;
+  font-family: 'Dancing Script', cursive;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.note-jar-container p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.open-note-btn {
+  background-color: #add8e6; /* LightBlue */
   color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 4px 15px rgba(173, 216, 230, 0.5);
 }
 
-.App-link {
-  color: #61dafb;
+.open-note-btn:hover {
+  background-color: #87ceeb; /* SkyBlue */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.note-display {
+  padding: 30px;
+  border-radius: 10px;
+  margin-top: 20px;
+  animation: pop-in 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  background-color: #f5f5dc; /* Beige */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.note-display.handwritten {
+  font-family: 'Indie Flower', cursive;
+  color: #d2691e; /* Chocolate */
+}
+
+.note-display.cursive {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.2em;
+  color: #4682b4; /* SteelBlue */
+}
+
+.note-display.standard {
+  font-family: 'Poppins', sans-serif;
+  color: #556b2f; /* DarkOliveGreen */
+}
+
+.final-message {
+  padding: 40px;
+  border-radius: 10px;
+  background-color: #fff0f5; /* LavenderBlush */
+  animation: pop-in 0.7s ease-out;
+  box-shadow: 0 10px 30px rgba(255, 192, 203, 0.5);
+}
+
+.final-message h2 {
+  color: #ff69b4; /* HotPink */
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.5em;
+}
+
+.final-message p {
+  color: #333;
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+.continue-btn {
+  background-color: #ffb6c1; /* LightPink */
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 182, 193, 0.6);
+}
+
+.continue-btn:hover {
+  background-color: #ff69b4; /* HotPink */
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
   }
-  to {
-    transform: rotate(360deg);
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .App {
+    padding: 20px;
+    width: 95%;
+  }
+
+  .note-jar-container h1 {
+    font-size: 1.8em;
+  }
+
+  .note-jar-container p {
+    font-size: 0.9em;
+  }
+
+  .open-note-btn {
+    padding: 12px 25px;
+    font-size: 14px;
+  }
+
+  .note-display {
+    padding: 20px;
+  }
+
+  .note-display.cursive {
+    font-size: 1em;
+  }
+
+  .final-message {
+    padding: 20px;
+  }
+
+  .final-message h2 {
+    font-size: 2em;
+  }
+
+  .final-message p {
+    font-size: 0.9em;
+  }
+
+  .continue-btn {
+    padding: 10px 20px;
+    font-size: 14px;
   }
 }
