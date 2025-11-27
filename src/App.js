@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import loveNotesData from './data/loveNotes';
-import NoteJar from './components/NoteJar';
-import NoteDisplay from './components/NoteDisplay';
-import FinalMessage from './components/FinalMessage';
-import './App.css';
+import React, { useState, useEffect, useCallback } from "react";
+import loveNotesData from "./data/loveNotes";
+import NoteJar from "./components/NoteJar";
+import NoteDisplay from "./components/NoteDisplay";
+import FinalMessage from "./components/FinalMessage";
+import "./App.css";
 
 const App = () => {
   const [notesOpened, setNotesOpened] = useState(0);
@@ -18,14 +18,18 @@ const App = () => {
 
   useEffect(() => {
     setTargetOpens(generateTarget());
-    setUnopenedNoteIds(loveNotesData.map(note => note.id));
+    setUnopenedNoteIds(loveNotesData.map((note) => note.id));
   }, [generateTarget]);
 
   const openNote = useCallback(() => {
     if (unopenedNoteIds.length === 0) {
       // All notes opened, reset for next round if needed or handle gracefully
-      setUnopenedNoteIds(loveNotesData.map(note => note.id));
-      setCurrentNote({ id: -1, text: "You've read all the notes! Resetting...", style: "standard" });
+      setUnopenedNoteIds(loveNotesData.map((note) => note.id));
+      setCurrentNote({
+        id: -1,
+        text: "You've read all the notes! Resetting...",
+        style: "standard",
+      });
       setNotesOpened(0);
       setTargetOpens(generateTarget());
       return;
@@ -36,18 +40,19 @@ const App = () => {
       setCurrentNote(null); // Clear current note when final message is shown
       setNotesOpened(0); // Reset for next round
       setTargetOpens(generateTarget()); // Generate new target for next round
-      setUnopenedNoteIds(loveNotesData.map(note => note.id)); // Reset notes
+      setUnopenedNoteIds(loveNotesData.map((note) => note.id)); // Reset notes
       return;
     }
 
     const randomIndex = Math.floor(Math.random() * unopenedNoteIds.length);
     const noteIdToOpen = unopenedNoteIds[randomIndex];
-    const noteToDisplay = loveNotesData.find(note => note.id === noteIdToOpen);
+    const noteToDisplay = loveNotesData.find(
+      (note) => note.id === noteIdToOpen
+    );
 
     setCurrentNote(noteToDisplay);
-    setNotesOpened(prev => prev + 1);
-    setUnopenedNoteIds(prev => prev.filter(id => id !== noteIdToOpen));
-
+    setNotesOpened((prev) => prev + 1);
+    setUnopenedNoteIds((prev) => prev.filter((id) => id !== noteIdToOpen));
   }, [notesOpened, targetOpens, unopenedNoteIds, generateTarget]);
 
   const handleContinueJar = useCallback(() => {
